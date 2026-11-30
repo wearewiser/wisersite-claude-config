@@ -57,7 +57,7 @@ Once you can read the artboards:
 
 - List every relevant artboard you found and confirm with the user which are in scope for this story.
 - Deep-link the story to its specific artboard using the `?file=<Artboard Name>.dc.html` parameter. A canvas-level link makes a reviewer hunt for the right screen; DoR criterion 3 wants both a link and a screenshot on the ticket.
-- Note which states are absent from the design (e.g. no empty state, no error state). Missing states are Open Questions for the designer, not AC you invent.
+- Note which states are absent from the design (e.g. no empty state, no error state). Missing states are Open Questions for the designer or an assumption if there is a similar precedent in the backlog, not AC you invent, although where the answer seems likely based on previous patterns you should state it as an assumption
 
 ### General source rules
 
@@ -152,7 +152,7 @@ Every draft must satisfy the following before you show it.
 
 ### Coverage
 
-Sweep each of the following and either cover it or explicitly flag it as an Open Question: happy path, empty state, loading state, error/failure, validation, permissions/unauthorised, responsive, accessibility, analytics/logging, feature flag.
+Sweep each of the following and either cover it or explicitly flag it as an Open Question or assumption if there is a similar precedent in the backlog: happy path, empty state, loading state, error/failure, validation, permissions/unauthorised, responsive, accessibility, analytics/logging, feature flag.
 
 ## Step 5: Self-check against Definition of Ready
 
