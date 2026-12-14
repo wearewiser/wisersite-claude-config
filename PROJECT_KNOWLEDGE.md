@@ -206,7 +206,7 @@ Note: `wisersite-and-payload-plugin` has **no `main` branch**; always branch off
 | Payload admin save doesn't invalidate cached data | `revalidateTag(tag, 'max')` is stale-while-revalidate. Use `revalidateTag(tag, { expire: 0 })` in afterChange hooks; `updateTag` throws in Route Handlers. See `src/utils/cache/tenantCacheTags.ts`. |
 | Mongo E11000 not detected in a backfill migration | Payload's mongoose adapter wraps it as `ValidationError` with no `code`. Re-query after create fails; benign if the doc now exists. |
 | A Payload field silently resets on sibling edit | A field named `updatedAt` collides with Payload's auto-timestamp. Rename it (`revisedAt` etc.) and translate at the loader. |
-| Alerts not firing | Alerts route to `data-monitors` Slack first, PagerDuty as escalation. Follow the uniform `<area> - <subject>` naming pattern. |
+| Alerts not firing | Alerts route to `data-monitors` Slack first, PagerDuty as escalation. Follow the uniform `<area> - <subject>` naming pattern. Pipeline health = per-module failure alerts (`alert.tf` in dataform, gold-loader, ai-insights, content-grading; WP23-778), not the BQ query-latency alert. |
 | Jira MCP errors with "needs authentication" | OAuth token expired. Open a Claude session, load `mcp__atlassian__authenticate` via ToolSearch, complete the browser flow. |
 | Activity-log entries not landing in Logs Explorer | Check `gcloud auth list --filter=status:ACTIVE`, confirm cwd is under `~/Projects/Wiser/`, and the current git branch has `WP23-\d+` in it. The hook writes a one-line stderr warning on the first failure per session. Full troubleshooting in `.claude/hooks/README.md`. |
 
